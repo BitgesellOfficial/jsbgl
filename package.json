@@ -22,13 +22,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bitaps-com/jsbgl.git"
+    "url": "git+https://github.com/BitgesellOfficial/jsbgl.git"
   },
   "nyc": {
     "exclude": "src/btc_crypto.js"
   },
   "keywords": [
-    "bitcoin",
+    "bitgesell",
     "wasm",
     "bip32",
     "bip39",
@@ -46,9 +46,9 @@
   "author": "Aleksey Karpov <admin@bitaps.com> (https://bitaps.com/)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/bitaps-com/jsbgl/issues"
+    "url": "https://github.com/BitgesellOfficial/jsbgl/issues"
   },
-  "homepage": "https://github.com/bitaps-com/jsbgl#readme",
+  "homepage": "https://github.com/BitgesellOfficial/jsbgl#readme",
   "devDependencies": {
     "@babel/cli": "7.8.4",
     "@babel/compat-data": "7.8.0",
