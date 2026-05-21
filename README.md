@@ -2,15 +2,15 @@
 
 ## JavaScript Bitgesell library
 
-[![travis build](https://img.shields.io/travis/bitaps-com/jsbtc?style=plastic)](https://travis-ci.org/bitaps-com/jsbtc)
-[![codecov coverage](https://img.shields.io/codecov/c/github/bitaps-com/jsbtc/beta?style=plastic)](https://codecov.io/gh/bitaps-com/jsbtc)
-[![version](https://img.shields.io/npm/v/jsbtc.js/latest?style=plastic)](https://www.npmjs.com/package/jsbtc.js/v/latest)
+[![travis build](https://img.shields.io/travis/BitgesellOfficial/jsbgl?style=plastic)](https://travis-ci.org/BitgesellOfficial/jsbgl)
+[![codecov coverage](https://img.shields.io/codecov/c/github/BitgesellOfficial/jsbgl/beta?style=plastic)](https://codecov.io/gh/BitgesellOfficial/jsbgl)
+[![version](https://img.shields.io/npm/v/jsbgl/latest?style=plastic)](https://www.npmjs.com/package/jsbgl/v/latest)
 
 
 Crypto secp256k1 + wasm. Implemented: bip32, bip39, bip44, bip49, bip84, bip141. NIST random generation tests on the fly for entropy. Shamir's secret sharing for mnemonic.
 
 ### Build
-    npm install jsbgl.js
+    npm install jsbgl
     npm run build:wasm:prebuild
     npm run build:wasm
     npm run build
@@ -24,7 +24,7 @@ Crypto secp256k1 + wasm. Implemented: bip32, bip39, bip44, bip49, bip84, bip141.
     ... </script>
     
 ### Tests
-    https://github.com/bitaps-com/jsbgl/blob/master/test/jsbgl.test.js
+    https://github.com/BitgesellOfficial/jsbgl/blob/beta/test/jsbgl.test.js
 
 ### Documentation
 
