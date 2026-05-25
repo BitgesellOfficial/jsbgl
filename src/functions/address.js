@@ -69,6 +69,12 @@ module.exports = function (S) {
     S.addressToHash = (a, A = {}) => {
         ARGS(A, {hex: false});
         if (!S.isString(a)) throw new Error('address invalid');
+        let net = S.addressNetType(a);
+        try {
+            if (net === null || !S.isAddressValid(a, {testnet: net === "testnet"})) return null;
+        } catch (e) {
+            return null;
+        }
         let h;
         if (S.ADDRESS_PREFIX_LIST.includes(a[0])) {
             h = S.decodeBase58(a, {hex: false});
@@ -156,16 +162,21 @@ module.exports = function (S) {
         if (!S.isString(a)) throw new Error('address invalid');
         let s;
         if ([S.TESTNET_SCRIPT_ADDRESS_PREFIX, S.MAINNET_SCRIPT_ADDRESS_PREFIX].includes(a[0])) {
-            s = BC([BF([O.OP_HASH160, 0x14]), S.addressToHash(a), BF([O.OP_EQUAL])]);
+            let h = S.addressToHash(a);
+            if (h === null) throw new Error('address invalid');
+            s = BC([BF([O.OP_HASH160, 0x14]), h, BF([O.OP_EQUAL])]);
             return (A.hex) ? s.hex() : s;
         }
         if ([S.MAINNET_ADDRESS_PREFIX, S.TESTNET_ADDRESS_PREFIX, S.TESTNET_ADDRESS_PREFIX_2].includes(a[0])) {
-            s = BC([BF([O.OP_DUP, O.OP_HASH160, 0x14]), S.addressToHash(a), BF([O.OP_EQUALVERIFY, O.OP_CHECKSIG])]);
+            let h = S.addressToHash(a);
+            if (h === null) throw new Error('address invalid');
+            s = BC([BF([O.OP_DUP, O.OP_HASH160, 0x14]), h, BF([O.OP_EQUALVERIFY, O.OP_CHECKSIG])]);
             return (A.hex) ? s.hex() : s;
         }
         if ([S.TESTNET_SEGWIT_ADDRESS_PREFIX, S.MAINNET_SEGWIT_ADDRESS_PREFIX].includes(a.split("1")[0])) {
             let h = S.addressToHash(a);
-            s = BC([BF([O.OP_0, h.length]), S.addressToHash(a)]);
+            if (h === null) throw new Error('address invalid');
+            s = BC([BF([O.OP_0, h.length]), h]);
             return (A.hex) ? s.hex() : s;
         }
         throw new Error('address invalid');
