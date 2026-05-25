@@ -753,6 +753,9 @@ describe(`${(browser) ? 'Browser' : 'Node'} test jsbgl library`, function () {
 
             expect(() => addressToHash(90)).to.throw('invalid');
             equal(addressToHash("QM1u8y4mm4oF88yppDbUAAEwyBEPezrx7CLh"), null);
+            equal(addressToHash("1Fs2Xqrk4P2XADaJeZWykaGXJ4HEb6RyT2"), null);
+            equal(addressToHash("33am12q3Bncnn3BfvLYHczyv23Sq2Wbwjx"), null);
+            equal(addressToHash("bgl1qw508d6qejxtdg4y5r3zarvary0c5xw7k0fy5a4"), null);
         });
 
         it('publicKeyToAddress', () => {
@@ -831,6 +834,9 @@ describe(`${(browser) ? 'Browser' : 'Node'} test jsbgl library`, function () {
                 'a914130319921ecbcfa33fec2a8503c4ae1c86e4419387');
             equal(addressToScript("bgl1qw508d6qejxtdg4y5r3zarvary0c5xw7k0fy5a3").hex(),
                 '0014751e76e8199196d454941c45d1b3a323f1433bd6');
+            expect(() => addressToScript("1Fs2Xqrk4P2XADaJeZWykaGXJ4HEb6RyT2").hex()).to.throw('address invalid');
+            expect(() => addressToScript("33am12q3Bncnn3BfvLYHczyv23Sq2Wbwjx").hex()).to.throw('address invalid');
+            expect(() => addressToScript("bgl1qw508d6qejxtdg4y5r3zarvary0c5xw7k0fy5a4").hex()).to.throw('address invalid');
             expect(() => addressToScript("bd6qejxtdg4y5r3zarvary0c5xw7kv8f3t4").hex()).to.throw('address invalid');
             expect(() => addressToScript(45)).to.throw('address invalid');
 
