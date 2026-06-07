@@ -275,8 +275,8 @@ describe(`${(browser) ? 'Browser' : 'Node'} test jsbgl library`, function () {
             s = splitMnemonic(2, 255, m, {embeddedIndex: true});
             equal(m, combineMnemonic(s));
 
-            s = splitMnemonic(1, 255, m, {embeddedIndex: true});
-            equal(m, combineMnemonic(s));
+            assert.throws(() => splitMnemonic(1, 255, m, {embeddedIndex: true}),
+                /threshold must be at least 2/);
 
             m = "stage amused wasp estate tomorrow outer satoshi version verb pudding ghost slender";
             s = splitMnemonic(3, 8, m, {embeddedIndex: true});
@@ -589,6 +589,21 @@ describe(`${(browser) ? 'Browser' : 'Node'} test jsbgl library`, function () {
 
             }
         }).timeout(14000);
+
+        it('Reject invalid secret split parameters', () => {
+            let secret = Buffer.from("secret", 'utf8');
+
+            assert.throws(() => __split_secret(1, 2, secret),
+                /threshold must be at least 2/);
+            assert.throws(() => __split_secret(0, 2, secret),
+                /threshold must be at least 2/);
+            assert.throws(() => __split_secret(2, 1, secret),
+                /total must be at least 2/);
+            assert.throws(() => __split_secret(2.5, 3, secret),
+                /threshold and total should be integers/);
+            assert.throws(() => __split_secret(2, 3.5, secret),
+                /threshold and total should be integers/);
+        });
     });
 
     describe("Private/Public key functions:", function () {
