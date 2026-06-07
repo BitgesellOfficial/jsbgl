@@ -86,6 +86,11 @@ module.exports = function (S) {
 
 
     S.__split_secret = (threshold, total,  secret, indexBits=8) => {
+        if ((typeof threshold !== "number") || (threshold % 1 !== 0) ||
+            (typeof total !== "number") || (total % 1 !== 0))
+            throw new TypeError("threshold and total should be integers");
+        if (threshold < 2) throw new Error("threshold must be at least 2");
+        if (total < 2) throw new Error("total must be at least 2");
         if (threshold > 255) throw new Error("threshold limit 255");
         if (total > 255) throw new Error("total limit 255");
         let index_mask = 2**indexBits - 1;
