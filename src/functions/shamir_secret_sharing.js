@@ -55,7 +55,10 @@ module.exports = function (S) {
 
     S.__shamirFn = (x, q) => {
         let r = 0;
-        for (let a of q) r = S.__GF256_add(r, S.__GF256_mul(a, S.__GF256_pow(x, q.indexOf(a))));
+        // The exponent is the coefficient position, not the first index of its value.
+        // Repeated coefficients are valid in a polynomial over GF(256).
+        for (let i = 0; i < q.length; i++)
+            r = S.__GF256_add(r, S.__GF256_mul(q[i], S.__GF256_pow(x, i)));
         return r;
     };
 

@@ -514,6 +514,20 @@ describe(`${(browser) ? 'Browser' : 'Node'} test jsbgl library`, function () {
 
     describe("Shamir secret sharing functions:", function () {
 
+        it('evaluates polynomial coefficients by their position, including equal values', () => {
+            const x = 2;
+            const repeated = [5, 5];
+            const expected = __GF256_add(repeated[0], __GF256_mul(repeated[1], x));
+            equal(__shamirFn(x, repeated), expected);
+
+            const coefficients = [7, 0, 7];
+            const squared = __GF256_mul(x, x);
+            equal(
+                __shamirFn(x, coefficients),
+                __GF256_add(coefficients[0], __GF256_mul(coefficients[2], squared))
+            );
+        });
+
         it('GF256 field math', () => {
             for (let i = 1; i < 256; i++) equal(1, __GF256_mul(i, __GF256_inverse(i)));
 
